@@ -20,15 +20,12 @@ def test_parse_time_regular_time():
         parse_time(1421)
     assert parse_time("00:00") == 0
     assert parse_time("23:59") == 1439
+    
 
 
 @pytest.mark.parametrize("zahl, erwartet", [("14:21", 861),("00:00", 0),("23:59", 1439)])
 def test_parse_time_regular_time(zahl, erwartet):
     assert parse_time(zahl) == erwartet 
-
-@pytest.mark.parametrize("zahl, erwartet", [(0, 0),(4, 8),(-4, -8)])
-def parse_time(zahl, erwartet):
-    assert verdoppeln(zahl) == erwartet 
 
 
 def test_parse_measurement_regular_line():
