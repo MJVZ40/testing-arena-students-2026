@@ -50,6 +50,8 @@ def test_filter_by_temperature_regular_values():
         ("Düsseldorf", 720, 18.5)
     ]
 
+def test_filter_by_temperature_regular_values():
+    
 
 def test_average_temperature_regular_values():
     measurements = [
