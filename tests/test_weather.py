@@ -35,6 +35,10 @@ def test_parse_measurement_raiseerror():
     with pytest.raises(ValueError):
         parse_measurement(123)
 
+@pytest.mark.parametrize("zahl, erwartet", [(("Köln;14:21;21.7"),("Köln", 861, 21.7)),(("Düsseldorf;23:59;33.7"),("Düsseldorf", 1439, 33.7))])
+def tets_parse_measurement_parametrize(zahl,erwartet):
+    assert verdoppeln(zahl) == erwartet 
+
 def test_filter_by_temperature_regular_values():
     measurements = [
         ("Köln", 600, 10.0),
