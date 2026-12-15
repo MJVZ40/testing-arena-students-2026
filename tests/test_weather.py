@@ -18,12 +18,15 @@ def test_parse_time_regular_time():
     assert parse_time("14:21") == 861
     assert parse_time("00:00") == 0
     assert parse_time("23:59") == 1439
-    with pytest.raises(ValueError):
-            parse_time(1421)
     
 def test_david_macht():
     with pytest.raises(ValueError):
         parse_time("24:00")
+
+def test_max_sein_text():
+    with pytest.raises(ValueError):
+        parse_time(1421)
+
 
 @pytest.mark.parametrize("zahl, erwartet", [("14:21", 861),("00:00", 0),("23:59", 1439)])
 def test_parse_time_regular_time(zahl, erwartet):
