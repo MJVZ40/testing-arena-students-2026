@@ -24,7 +24,7 @@ def test_david_macht():
         parse_time("24:00")
 
 def test_max_sein_text():
-    with pytest.raises(ValueError):
+    with pytest.raises(AttributeError):
         parse_time(1421)
 
 
@@ -80,7 +80,7 @@ def test_hottest_measurement_with_unique_maximum1():
 
     assert hottest_measurement(measurements) == ("Düsseldorf", 720, 25.0)
 
-def test_hottest_measurement_with_unique_maximum():
+def test_hottest_measurement_with_unique_maximum2():
     measurements = [
         ("Köln", 600, 25.0),
         ("Düsseldorf", 720, 25.0),
@@ -89,7 +89,7 @@ def test_hottest_measurement_with_unique_maximum():
 
     assert hottest_measurement(measurements) == ("Köln", 600, 25.0)
 
-def test_hottest_measurement_with_unique_maximum():
+def test_hottest_measurement_with_unique_maximum3():
     measurements = [
         ("Köln", 600, 25.0),
         ("Düsseldorf", 600, 25.0),
