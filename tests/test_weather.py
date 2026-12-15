@@ -67,3 +67,19 @@ def test_hottest_measurement_with_unique_maximum():
     ]
 
     assert hottest_measurement(measurements) == ("Düsseldorf", 720, 25.0)
+
+def test_hottest_measurement_with_unique_maximum1():
+    measurements = [
+        ("Düsseldorf", 720, 25.0)
+    ]
+
+    assert hottest_measurement(measurements) == ("Düsseldorf", 720, 25.0)
+
+def test_hottest_measurement_with_unique_maximum():
+    measurements = [
+        ("Köln", 600, 25.0),
+        ("Düsseldorf", 720, 25.0),
+        ("Bonn", 900, 25.0),
+    ]
+
+    assert hottest_measurement(measurements) == ("Köln", 600, 25.0)
