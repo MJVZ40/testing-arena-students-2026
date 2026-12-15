@@ -37,7 +37,7 @@ def test_parse_measurement_raiseerror():
 
 @pytest.mark.parametrize("zahl, erwartet", [(("Köln;14:21;21.7"),("Köln", 861, 21.7)),(("Düsseldorf;23:59;33.7"),("Düsseldorf", 1439, 33.7))])
 def tets_parse_measurement_parametrize(zahl,erwartet):
-    assert verdoppeln(zahl) == erwartet 
+    assert parse_measurement(zahl) == erwartet 
 
 def test_filter_by_temperature_regular_values():
     measurements = [
@@ -50,15 +50,12 @@ def test_filter_by_temperature_regular_values():
         ("Düsseldorf", 720, 18.5)
     ]
 
-def test_filter_by_temperature_regular_values():
-    
 
 def test_average_temperature_regular_values():
     measurements = [
         ("Köln", 600, 10.0),
         ("Köln", 720, 20.0),
     ]
-
     assert average_temperature(measurements, "Köln") == 15.0
 
 
