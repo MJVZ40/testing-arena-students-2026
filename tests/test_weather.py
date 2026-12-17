@@ -81,14 +81,14 @@ def test_filter_by_temperature_regular_values():
         ("Düsseldorf", 720, 18.5)
     ]
 
-    def test_filterbt_raiseerror():
-        with pytest.raises(ValueError):
-            measurements = [
-                ("Köln", 600, 600),
-                ("Düsseldorf", 720, 730),
-                ("Bonn", 900, 25.0),
-            ]
-            filter_by_temperature()
+def test_filterbt_raiseerror():
+    with pytest.raises(ValueError):
+        measurements = [
+        ("Köln", 600, 600),
+        ("Düsseldorf", 720, 730),
+        ("Bonn", 900, 25.0),
+        ]
+        filter_by_temperature(measurements, 15.0,14.0)
 
 
 
