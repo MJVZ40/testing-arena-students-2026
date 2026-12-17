@@ -68,6 +68,8 @@ def test_parse_measurement_raiseerror_2():
 def tets_parse_measurement_parametrize(zahl,erwartet):
     assert parse_measurement(zahl) == erwartet 
 
+#-------------------------------------------------------------------------------------
+
 def test_filter_by_temperature_regular_values():
     measurements = [
         ("Köln", 600, 10.0),
@@ -78,6 +80,16 @@ def test_filter_by_temperature_regular_values():
     assert filter_by_temperature(measurements, 15.0, 20.0) == [
         ("Düsseldorf", 720, 18.5)
     ]
+
+    def test_filterbt_raiseerror():
+        with pytest.raises(ValueError):
+            measurements = [
+                ("Köln", 600, 600),
+                ("Düsseldorf", 720, 18.5),
+                ("Bonn", 900, 25.0),
+            ]
+            filter_by_temperature()
+
 
 
 def test_average_temperature_regular_values():
