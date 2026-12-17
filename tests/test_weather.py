@@ -46,6 +46,10 @@ def test_parse_measurement_regular_line_true():
     result = parse_measurement("Köln;14:21;21.7")
     assert isinstance(result[2], float)
 
+def test_parse_measurement_regular_line_LEN():
+    result = parse_measurement("Köln;14:21;21.7")
+    assert len(result)==3
+
 def test_parse_measurement_raiseerror():
     with pytest.raises(ValueError):
         parse_measurement((123))
@@ -53,6 +57,11 @@ def test_parse_measurement_raiseerror():
 def test_parse_measurement_raiseerror_1():
     with pytest.raises(ValueError):
         parse_measurement(("Köln;14:21"))
+
+
+def test_parse_measurement_raiseerror_2():
+    with pytest.raises(ValueError):
+        parse_measurement(("Köln;14:21;MLEM"))
 
 
 @pytest.mark.parametrize("zahl, erwartet", [(("Köln;14:21;21.7"),("Köln", 861, 21.7)),(("Düsseldorf;23:59;33.7"),("Düsseldorf", 1439, 33.7))])
