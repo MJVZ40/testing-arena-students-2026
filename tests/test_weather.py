@@ -16,22 +16,23 @@ from weather import (
 
 def test_parse_time_regular_time():
     assert parse_time("14:21") == 861
-    assert parse_time("00:00") == 0
-    assert parse_time("23:59") == 1439
     
 def test_david_macht():
     with pytest.raises(ValueError):
         parse_time("24:00")
 
 def test_max_sein_text():
-    with pytest.raises(AttributeError):
-        parse_time(1421)
+    with pytest.raises(ValueError):
+        parse_time("1421")
 
-
-@pytest.mark.parametrize("zahl, erwartet", [("14:21", 861),("00:00", 0),("23:59", 1439)])
+@pytest.mark.parametrize("zahl, erwartet", [("14:21", 861),("00:5", 5),("23:59", 1439)])
 def test_parse_time_regular_time(zahl, erwartet):
     assert parse_time(zahl) == erwartet 
 
+@pytest.mark.parametrize("erwartet", [("24:00"),("23:60"),("-1:00")])
+def test_parse_time_regular_time_parametrize_valueerror(erwartet):
+    with pytest.raises(ValueError):
+            parse_time("erwartet")
 
 def test_parse_measurement_regular_line():
     assert parse_measurement("Köln;14:21;21.7") == ("Köln", 861, 21.7)
