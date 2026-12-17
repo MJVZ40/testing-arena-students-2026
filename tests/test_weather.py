@@ -34,8 +34,14 @@ def test_parse_time_regular_time_parametrize_valueerror(erwartet):
     with pytest.raises(ValueError):
             parse_time("erwartet")
 
+#----------------------------------------------------------------------------
+
 def test_parse_measurement_regular_line():
     assert parse_measurement("Köln;14:21;21.7") == ("Köln", 861, 21.7)
+
+def test_parse_measurement_regular_line_true():
+    result = parse_measurement("Köln;14:21;21.7")
+    assert isinstance(result[2], float)
 
 def test_parse_measurement_raiseerror():
     with pytest.raises(ValueError):
