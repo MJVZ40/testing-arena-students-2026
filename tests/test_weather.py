@@ -32,7 +32,7 @@ def test_parse_time_regular_time(zahl, erwartet):
 @pytest.mark.parametrize("erwartet", [("24:00"),("23:60"),("-1:00")])
 def test_parse_time_regular_time_parametrize_valueerror(erwartet):
     with pytest.raises(ValueError):
-            parse_time("erwartet")
+            parse_time(erwartet)
 
 #----------------------------------------------------------------------------
 
